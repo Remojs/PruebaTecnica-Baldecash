@@ -1,0 +1,11 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "simplified_null_return": false,
+        "braces": {
+            "position_after_control_structures": "same"
+        },
+        "no_unused_imports": true,
+        "not_operator_with_successor_space": true
+    }
+}

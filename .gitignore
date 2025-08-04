@@ -1,0 +1,47 @@
+# Dependencies
+
+/vendor/
+/node\_modules/
+
+# Environment files
+
+.env
+.env.\*
+
+# OS files
+
+.DS\_Store
+Thumbs.db
+
+# IDE files
+
+/.idea/
+/.vscode/
+
+# Build outputs
+
+/public/storage
+/storage/\*.key
+
+# Logs and reports
+
+/logs/
+\*.log
+coverage/
+/context/
+
+# Nuxt build
+
+.nuxt/
+
+# Composer PHAR
+
+composer.phar
+
+# NPM logs
+
+npm-debug.log\*
+
+# Yarn Integrity file
+
+.yarn-integrity

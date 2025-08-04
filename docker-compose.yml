@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: baldecash_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: baldecash
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_USER: baldecash_user
+      MYSQL_PASSWORD: baldecash_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+    networks:
+      - baldecash_network
+
+  # PHP/Laravel Backend
+  backend:
+    build:
+      context: ./src/backend
+      dockerfile: ../../docker/backend/Dockerfile
+    container_name: baldecash_backend
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./src/backend:/var/www/html
+      - ./docker/backend/php.ini:/usr/local/etc/php/conf.d/custom.ini
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+    environment:
+      - DB_HOST=mysql
+      - DB_DATABASE=baldecash
+      - DB_USERNAME=baldecash_user
+      - DB_PASSWORD=baldecash_password
+    networks:
+      - baldecash_network
+
+  # Node.js/Nuxt Frontend
+  # frontend:
+  #   build:
+  #     context: ./src/frontend
+  #     dockerfile: ../../docker/frontend/Dockerfile
+  #   container_name: baldecash_frontend
+  #   restart: unless-stopped
+  #   working_dir: /app
+  #   volumes:
+  #     - ./src/frontend:/app
+  #     - /app/node_modules
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     - NUXT_HOST=0.0.0.0
+  #     - NUXT_PORT=3000
+  #   networks:
+  #     - baldecash_network
+  #   command: >
+  #     bash -c "
+  #       npm install &&
+  #       npm run dev
+  #     "
+
+networks:
+  baldecash_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
